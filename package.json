@@ -1,0 +1,41 @@
+{
+  "name": "surid-bangladesh-oxira-inspired",
+  "version": "1.8.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "postbuild": "node scripts/copy-standalone-assets.mjs",
+    "start": "next start",
+    "lint": "eslint . && tsc --noEmit",
+    "lint:fix": "eslint . --fix",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "auth:secret": "node scripts/generate-auth-secret.mjs",
+    "admin:provision": "node scripts/provision-admin.mjs",
+    "db:seed:real": "node scripts/seed-real-data.mjs",
+    "verify": "npm run lint && npm run build",
+    "payments:check": "node -e \"console.log('SSLCOMMERZ_STORE_ID='+(process.env.SSLCOMMERZ_STORE_ID?'set':'missing'))\"",
+    "predeploy": "npm run lint && npm run build"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.44.5",
+    "framer-motion": "^12.23.12",
+    "mysql2": "^3.14.4",
+    "next": "^15.5.23",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "dotenv": "^17.2.1",
+    "drizzle-kit": "^0.31.4",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.23",
+    "typescript": "^5.9.2"
+  }
+}

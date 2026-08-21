@@ -1,0 +1,14 @@
+{
+  "source": "/public/brand/source/surid-bangladesh-logo-original.png",
+  "assets": {
+    "logo-full.png": "Transparent full logo artwork",
+    "logo-full.webp": "Web-optimized full logo",
+    "logo-full.svg": "SVG container embedding the supplied full logo artwork",
+    "logo-symbol.png": "Transparent roof/handshake symbol crop",
+    "logo-symbol.webp": "Web-optimized symbol",
+    "logo-symbol.svg": "SVG container embedding the supplied symbol artwork",
+    "logo-wordmark.png": "Transparent SURID BANGLADESH banner/tagline crop",
+    "logo-wordmark.webp": "Web-optimized wordmark",
+    "favicon.png": "512px transparent symbol favicon"
+  }
+}

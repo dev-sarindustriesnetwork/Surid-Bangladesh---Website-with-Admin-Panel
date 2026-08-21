@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.env
+.env.local
+.env.*.local
+*.log
+.env.*
+!.env.example
+drizzle/*.sql
+.DS_Store

@@ -1,0 +1,7 @@
+SURID Bangladesh v1.5
+Domain: suridbangladesh.com
+Server: delta.cloudswebserver.com
+IP: 103.112.62.157
+DB: MySQL
+ORM: Drizzle
+Runtime: Node.js / Next.js
