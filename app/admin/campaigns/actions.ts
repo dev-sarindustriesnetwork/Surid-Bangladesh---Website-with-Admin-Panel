@@ -9,11 +9,17 @@ import { getSession } from "@/lib/auth/session";
 import { money, optionalText, slugify, text } from "@/lib/admin/validation";
 
 async function requireAdmin() {
-  const s = await getSession();
-  if (!s || !["SUPER_ADMIN", "ADMIN", "EDITOR"].includes(s.role)) {
+  const session = await getSession();
+  if (!session || !["SUPER_ADMIN", "ADMIN", "EDITOR"].includes(session.role)) {
     redirect("/admin/login");
   }
-  return s;
+  return session;
+}
+
+function campaignPaths() {
+  revalidatePath("/admin/campaigns");
+  revalidatePath("/campaigns");
+  revalidatePath("/");
 }
 
 export async function saveCampaign(formData: FormData): Promise<void> {
@@ -27,42 +33,32 @@ export async function saveCampaign(formData: FormData): Promise<void> {
     title,
     slug: slug || `camp-${Date.now()}`,
     summary: optionalText(formData.get("summary")),
-    goal: String(money(formData.get("goal")) || "0.00"),
-    raised: String(money(formData.get("raised")) || "0.00"),
+    goal: money(formData.get("goal")),
+    raised: money(formData.get("raised")),
     currency: text(formData.get("currency"), 8) || "BDT",
     status: text(formData.get("status"), 30) || "ACTIVE",
     updatedAt: new Date(),
   };
 
-  try {
-    if (id) {
-      await db.update(campaigns).set(data).where(eq(campaigns.id, id));
-    } else {
-      await db.insert(campaigns).values(data);
-    }
-  } catch {
-    // Database write
+  if (id) {
+    await db.update(campaigns).set(data).where(eq(campaigns.id, id));
+  } else {
+    await db.insert(campaigns).values(data);
   }
 
-  revalidatePath("/admin/campaigns");
-  revalidatePath("/campaigns");
-  revalidatePath("/");
+  campaignPaths();
   redirect("/admin/campaigns?saved=1");
 }
 
 export async function deleteCampaign(formData: FormData): Promise<void> {
-  const s = await requireAdmin();
-  if (s.role === "EDITOR") redirect("/admin/campaigns");
+  const session = await requireAdmin();
+  if (session.role === "EDITOR") redirect("/admin/campaigns");
+
   const id = Number(formData.get("id") || 0);
   if (id) {
-    try {
-      await db.delete(campaigns).where(eq(campaigns.id, id));
-    } catch {
-      // Database delete
-    }
+    await db.delete(campaigns).where(eq(campaigns.id, id));
   }
-  revalidatePath("/admin/campaigns");
-  revalidatePath("/campaigns");
-  revalidatePath("/");
+
+  campaignPaths();
   redirect("/admin/campaigns?deleted=1");
 }
